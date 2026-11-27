@@ -621,7 +621,46 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .modal { transform: none !important; }
     .btn-spinner { animation: spin .8s linear infinite !important; }
-  </style>
+  
+    /* ===== Burgundy card ===== */
+    .card {
+      background: linear-gradient(180deg, #7A1F2B 0%, #681A25 55%, #52121C 100%) !important;
+      --text-light: #FBF3E6; --text-light-soft: rgba(251,243,230,0.94); --text-light-muted: rgba(251,243,230,0.82); --border-light: rgba(251,243,230,0.45);
+      --text-dark: #FBF3E6; --text-mid: rgba(251,243,230,0.92); --text-soft: rgba(251,243,230,0.80); --text-muted: rgba(251,243,230,0.62);
+      --border: rgba(251,243,230,0.35); --border-mid: rgba(251,243,230,0.22); --border-soft: rgba(251,243,230,0.12);
+      --border-oncard: rgba(251,243,230,0.55); --border-oncard-mid: rgba(251,243,230,0.38); --army-soft: #EAD7B4;
+    }
+    .card::after { background: radial-gradient(ellipse 70% 40% at 30% 18%, rgba(255,255,255,0.10) 0%, transparent 60%) !important; }
+    .card-header { background: transparent !important; border-bottom-color: rgba(226,203,166,0.3) !important; }
+    .card-ib1 { border-color: rgba(226,203,166,0.5) !important; }
+    .card .names-line .couple-name { color: #FBF3E6 !important; }
+    .card .names-line .couple-amp { color: #DDBF87 !important; }
+    .card .grace-caps, .card .card-header .grace-caps { color: #E2CBA6 !important; }
+    .card .grace-we, .card .date-block, .card .db-side { color: #FBF3E6 !important; }
+    .card .db-day { color: #DDBF87 !important; }
+    .card .db-bar { background: rgba(221,191,135,0.75) !important; }
+    .card .names-rule-flower, .card .names-rule-dot { color: #DDBF87 !important; }
+    .card .names-rule-line-l, .card .names-rule-line-r { background: rgba(226,203,166,0.55) !important; }
+    .card .header-title { color: #FBF3E6 !important; }
+    .tagline-band, .deadline-band { background: linear-gradient(135deg, #D9C2A0 0%, #F2E6D0 50%, #E2CBA6 100%) !important; border-color: rgba(226,203,166,0.5) !important; }
+    .tagline-text, .tagline-text strong, .deadline-label, .deadline-date { color: #4A1019 !important; }
+    .seat-panel { background: rgba(251,243,230,0.08) !important; border-color: rgba(226,203,166,0.3) !important; }
+    .card .seat-number, .card .seat-panel-label, .card .seat-sublabel { color: #FBF3E6 !important; }
+    .card .message-input { background: rgba(251,243,230,0.10) !important; color: #FBF3E6 !important; border-color: rgba(226,203,166,0.65) !important; }
+    .card .message-input::placeholder { color: rgba(251,243,230,0.7) !important; }
+    .card .message-input:focus { background: rgba(251,243,230,0.16) !important; border-color: #DDBF87 !important; }
+    .card .toggle-track { background: rgba(251,243,230,0.25) !important; }
+    .card .attend-toggle input:checked + .toggle-track { background: #B8955A !important; border-color: #DDBF87 !important; }
+    .card .status-bar .status-dot { background: #DDBF87 !important; }
+    .card .status-bar.error { color: #FFE0E0 !important; }
+    .card .suggest-btn { background: rgba(251,243,230,0.10) !important; }
+    .card .suggest-go { color: #FBF3E6 !important; }
+    .card .btn-submit { background: #F2E6D0 !important; border-color: #F2E6D0 !important; color: #52121C !important; }
+    .card .btn-submit:hover:not(:disabled) { background: #FBF3E6 !important; }
+    .card .note-section p strong { color: #DDBF87 !important; }
+    .card .page-footer p { color: #EAD7B4 !important; }
+    .ff svg { filter: drop-shadow(0 0 1px rgba(0,0,0,0.25)); }
+</style>
 </head>
 <body>
 
