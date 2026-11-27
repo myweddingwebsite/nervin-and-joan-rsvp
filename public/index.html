@@ -660,6 +660,18 @@
     .card .note-section p strong { color: #DDBF87 !important; }
     .card .page-footer p { color: #EAD7B4 !important; }
     .ff svg { filter: drop-shadow(0 0 1px rgba(0,0,0,0.25)); }
+
+    /* falling sparkles: refined champagne glints that drift slowly and flare softly */
+    .spk-fall { opacity: 0; }
+    .spk-fall svg { overflow: visible; filter: drop-shadow(0 0 2px rgba(255,250,240,0.9)) drop-shadow(0 0 6px rgba(221,191,135,0.6)) !important;
+      animation: spkGlint var(--spin, 4.5s) ease-in-out var(--tdelay, 0s) infinite !important; transform-origin: 50% 50%; }
+    .spk-fall.dust { border-radius: 50%; background: #FFF8EC; box-shadow: 0 0 4px 1px rgba(226,203,166,0.85); }
+    @keyframes spkGlint {
+      0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.35; }
+      42% { transform: scale(0.6) rotate(8deg); opacity: 0.55; }
+      50% { transform: scale(1.08) rotate(22deg); opacity: 1; }
+      58% { transform: scale(0.62) rotate(30deg); opacity: 0.55; }
+    }
 </style>
 </head>
 <body>
@@ -1225,20 +1237,21 @@
 <script>
 (function(){
   var box=document.querySelector('.falling-flowers'); if(!box) return;
-  var cols=[['#D8C3A0','#EFE5D2'],['#9E5A62','#E2CBA6'],['#D9C2A0','#FFFFFF'],['#E2CBA6','#9E5A62'],['#B8955A','#EFE5D2'],['#EAD9C0','#C2A06A']];
-  var n=window.innerWidth<540?12:18;
+  // refined champagne sparkles: slim four-point glints with a soft core, slow drift, gentle flare
+  var cols=['#FFFFFF','#F2E6D0','#E2CBA6','#FFFFFF','#DDBF87'];
+  var glint='M12 0 L13 10.6 L24 12 L13 13.4 L12 24 L11 13.4 L0 12 L11 10.6 Z';
+  var n=window.innerWidth<540?14:20;
   for(var i=0;i<n;i++){
-    var c=cols[i%cols.length], el=document.createElement('span'), leaf=(i%5===4);
-    el.className='ff';
-    el.innerHTML = leaf
-      ? '<svg viewBox="0 0 20 20"><path d="M10 1 C16 6 16 14 10 19 C4 14 4 6 10 1Z" fill="#E2CBA6"/><path d="M10 3 L10 17" stroke="#B8955A" stroke-width=".8"/></svg>'
-      : '<svg viewBox="0 0 20 20"><g fill="'+c[0]+'"><circle cx="10" cy="5" r="4.2"/><circle cx="14.8" cy="8.5" r="4.2"/><circle cx="13" cy="14" r="4.2"/><circle cx="7" cy="14" r="4.2"/><circle cx="5.2" cy="8.5" r="4.2"/></g><circle cx="10" cy="10" r="2.6" fill="'+c[1]+'"/></svg>';
-    el.style.left=(Math.random()*94+3).toFixed(1)+'%';
-    el.style.setProperty('--sz',(9+Math.random()*9).toFixed(0)+'px');
+    var c=cols[i%cols.length], el=document.createElement('span'), dust=(i%4===3);
+    el.className='ff spk-fall'+(dust?' dust':'');
+    if(!dust) el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+glint+'" fill="'+c+'"/><circle cx="12" cy="12" r="1.6" fill="#FFFFFF"/></svg>';
+    el.style.left=(Math.random()*90+5).toFixed(1)+'%';
+    el.style.setProperty('--sz',(dust?2.5+Math.random()*1.5:10+Math.random()*10).toFixed(1)+'px');
     el.style.setProperty('--dur',(26+Math.random()*16).toFixed(1)+'s');
     el.style.setProperty('--delay',(-Math.random()*40).toFixed(1)+'s');
-    el.style.setProperty('--sway',(10+Math.random()*22).toFixed(0)+'px');
-    el.style.setProperty('--spin',(8+Math.random()*8).toFixed(1)+'s');
+    el.style.setProperty('--sway',(4+Math.random()*8).toFixed(0)+'px');
+    el.style.setProperty('--spin',(3.5+Math.random()*3.5).toFixed(2)+'s');
+    el.style.setProperty('--tdelay',(-Math.random()*6).toFixed(2)+'s');
     box.appendChild(el);
   }
 })();
